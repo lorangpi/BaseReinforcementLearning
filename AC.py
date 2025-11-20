@@ -206,6 +206,7 @@ def actorCritic():
 
   theta = np.zeros((num_act, d))
   w = np.zeros((d,))
+  e = np.zeros((d,))
   aw = 0.00005
   at = 0.00005
 
@@ -227,6 +228,7 @@ def actorCritic():
       r = getReward(ns_idx)
       delta = r + gamma*getValue(ns_idx, w) - getValue(s_idx, w)
       w += aw * delta * getStateRep(s_idx)
+
       for i in range(num_act):
         if i == a:
           theta[i] += at * delta * (1-sm_prob[i]) * getStateRep(s_idx)
